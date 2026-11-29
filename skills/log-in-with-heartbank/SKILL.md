@@ -57,7 +57,7 @@ const { sub, amr } = tokens.claims();
 
 6. **Pick the button label by where it sits.** *Log in with HeartBank®* where people enter your app; *Connect HeartBank®* inside your app, for someone adding HeartBank® to the account they already have (tie the `sub` to that account and keep your own log-in). Same flow, same page; our page always says Log in.
 7. **Wire log-out both ways.** Register a `backchannel_logout_uri`: login posts a signed logout token there when the person's HeartBank® session ends. Your own Log out button ends your session and then sends the browser to `https://login.333.eco/session/end`.
-8. **If you read `poh` again later,** register a change address: login posts a signed event that says only that something changed, and your server asks `POST https://login.333.eco/poh` (at most once per person per 24 hours). The person can see every lookup and can disconnect your app at any time.
+8. **If you read `poh` again later,** register a change address: when a person adds their first passkey or removes their last one, login posts a signed event (`application/secevent+jwt`) that says only that something changed. Check it first: signed with a key from `https://login.333.eco/.well-known/jwks.json`, header `typ` `secevent+jwt`, `iss` `https://login.333.eco`, `aud` your client id, the event `https://heartbank.ceo/poh/poh-changed`, `sub` the person. Then your server asks `POST https://login.333.eco/poh` within 10 minutes: once per person per 24 hours, plus one ask after each event. An answer with no `poh` means take the badge down. The person can see every lookup and can disconnect your app at any time.
 
 ## Check your work
 
