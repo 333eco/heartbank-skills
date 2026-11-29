@@ -23,7 +23,7 @@ Sign with HeartBank® lets a person sign what they made, with their own passkey,
 
 ## Steps
 
-1. **Ask to be a caller.** Signing identifies your app by the browser's origin and by your server's key, so your site and one return page are added by hand: ask on https://developers.333.eco/dashboard. ⏳ Signing from a native app is not built.
+1. **Ask to be a caller.** Signing identifies your app by the browser's origin and by your server's key, so your site and one return page are added by hand: ask on https://developers.333.eco/dashboard. Signing from a native app is not built yet.
 2. **Install the package:** `npm install @333eco/origin-attest`.
 3. **The button.** Export the file once, and pass that same file:
 
