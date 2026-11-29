@@ -58,6 +58,16 @@ const { sub, amr } = tokens.claims();
 6. **Pick the button label by where it sits.** *Log in with HeartBank®* where people enter your app; *Connect HeartBank®* inside your app, for someone adding HeartBank® to the account they already have (tie the `sub` to that account and keep your own log-in). Same flow, same page; our page always says Log in.
 7. **Wire log-out both ways.** Register a `backchannel_logout_uri`: login posts a signed logout token there when the person's HeartBank® session ends. Your own Log out button ends your session and then sends the browser to `https://login.333.eco/session/end`.
 8. **If you read `poh` again later,** register a change address: when a person adds their first passkey or removes their last one, login posts a signed event (`application/secevent+jwt`) that says only that something changed. Check it first: signed with a key from `https://login.333.eco/.well-known/jwks.json`, header `typ` `secevent+jwt`, `iss` `https://login.333.eco`, `aud` your client id, the event `https://heartbank.ceo/poh/poh-changed`, `sub` the person. Then your server asks `POST https://login.333.eco/poh` within 10 minutes: once per person per 24 hours, plus one ask after each event. An answer with no `poh` means take the badge down. The person can see every lookup and can disconnect your app at any time. To test the endpoint, use **Send a test event** on the app's dashboard page: one event, checked the same way, with `{"test": true}` in the event and `sub` `test`; it names no one and opens no lookup (at most 10 an hour).
+9. **Test in the sandbox first**, before the app is approved: `https://sandbox.333.eco` runs login's own code with test persons, and it is the issuer there. Keep the code and change that one address:
+
+```js
+// The sandbox: the same code, with one address changed.
+const config = await oc.discovery(new URL("https://sandbox.333.eco"), CLIENT_ID,
+  { id_token_signed_response_alg: "ES256", token_endpoint_auth_signing_alg: "ES256" },
+  oc.PrivateKeyJwt({ key: privateKey, kid: "your-key-id" }));
+```
+
+   Every app that has asked for Log in on the dashboard is there, approved or waiting. Add test persons on the app's dashboard page or with the developer tool `sandbox_add_person`; nobody real logs in there. The log-in page lets you pick a test person and the way in, so you can see each `amr`: a passkey `["swk","user","mfa"]`, an email code `["otp","email"]` or a text code `["sms"]` (no email or text is sent). **Give a passkey** and **Remove the passkey** on the dashboard, or the tool `sandbox_set_passkey`, change the test person's passkey layer and send the change event, so you can test your change address and the lookup after it; check the event with issuer `https://sandbox.333.eco`, and use the same paths there (`/poh`, `/session/end`, `/.well-known/jwks.json`). ⛔ Nothing made in the sandbox works in production: a sandbox token, event or `sub` is refused at `login.333.eco`, so never ship the sandbox address.
 
 ## Check your work
 
