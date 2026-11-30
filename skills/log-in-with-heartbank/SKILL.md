@@ -16,7 +16,7 @@ Log in with HeartBank® proves who someone is, with a passkey. There are no pass
 - **Log out ends both sessions.** End your app's own session, then send the browser to `https://login.333.eco/session/end` (with `client_id` and `post_logout_redirect_uri`). Ending only your own leaves the HeartBank® session alive: the next Log in comes straight back with no passkey press, and on a shared phone the next person to tap it becomes the last one.
 - **A `sub` belongs to your app alone.** Another app gets a different value for the same person, so two apps can't link a person through it. Never try to.
 - **A `sub` can stop appearing.** If someone joins two accounts, the joined account's `sub` ends and they reach you with the other one, as a new user. Offer your own way to move their data.
-- **Require a passkey by checking `amr`**, not `poh`: `amr` says how *this* log-in happened (`swk` or `hwk` is a passkey), `poh` describes the account.
+- **Require a passkey by checking `amr`**, not `poh`: `amr` says how *this* log-in happened (`swk` or `hwk` is a passkey), `poh` describes the account. ⛔ Never show a status from `amr`, which says nothing after this log-in: show the badge from `poh`, looked up again when it changes (step 8).
 - **`poh` is the person's to release.** It appears only with the `poh` scope and their consent (today `["passkey"]`), and it is absent otherwise, never `false`. ⛔ Never label a person "verified" in your own words; if you show their status, use the passkey mark from the badge kit.
 - **`/session/state` is display only.** Use it to choose between a Log in and a Log out button; never trust it for anything else.
 - **No refresh tokens.** Log the person in again, or keep your own session.
@@ -74,7 +74,7 @@ const config = await oc.discovery(new URL("https://sandbox.333.eco"), CLIENT_ID,
 - After your Log out, tapping Log in asks for a passkey again.
 - No screen, message or comment says "sign in".
 - The app's private key stays on its server; nothing secret ships in a browser or a phone.
-- Nothing calls a person "verified"; a passkey requirement reads `amr`.
+- Nothing calls a person "verified"; a passkey requirement reads `amr`, and the badge reads `poh`.
 
 ## Reference
 
