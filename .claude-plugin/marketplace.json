@@ -11,9 +11,9 @@
       "description": "Six skills for the HeartBank® APIs and the developers.333.eco MCP server."
     },
     {
-      "name": "b-studio",
-      "source": "./b-studio",
-      "description": "B-Studio at thonly.com: find, read and list B-Skills. One skill and the thonly.com MCP server."
+      "name": "thonly",
+      "source": "./thonly",
+      "description": "THonly™'s B-Studio at thonly.com: find, read and list B-Skills. One skill and the thonly.com MCP server (b-studio)."
     }
   ]
 }
