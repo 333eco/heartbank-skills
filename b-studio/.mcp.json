@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "b-studio": {
+      "type": "http",
+      "url": "https://thonly.com/mcp"
+    }
+  }
+}

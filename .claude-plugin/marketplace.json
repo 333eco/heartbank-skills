@@ -1,12 +1,19 @@
 {
   "name": "missaquarius",
-  "description": "HeartBank®'s plugin for building with its APIs.",
-  "owner": { "name": "HeartBank®" },
+  "description": "HeartBank®'s plugin for building with its APIs, and B-Studio's for B-Skills.",
+  "owner": {
+    "name": "HeartBank®"
+  },
   "plugins": [
     {
       "name": "333eco",
       "source": "./",
       "description": "Six skills for the HeartBank® APIs and the developers.333.eco MCP server."
+    },
+    {
+      "name": "b-studio",
+      "source": "./b-studio",
+      "description": "B-Studio at thonly.com: find, read and list B-Skills. One skill and the thonly.com MCP server."
     }
   ]
 }

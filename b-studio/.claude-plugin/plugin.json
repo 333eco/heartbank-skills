@@ -1,0 +1,10 @@
+{
+  "name": "b-studio",
+  "displayName": "B-Studio",
+  "description": "Every maker's B-Studio at thonly.com: find B-Skills (prompts, skills and agents made with AI) by what they make, read one and check its signed files, and list your own as a version you sign with your passkey. Search is drawn, never ranked. One skill, and the thonly.com MCP server.",
+  "author": { "name": "THonly™", "url": "https://thonly.com" },
+  "homepage": "https://thonly.com",
+  "repository": "https://github.com/333eco/heartbank-skills",
+  "license": "CC0-1.0 OR Apache-2.0",
+  "keywords": ["b-studio", "b-skill", "agent-skills", "mcp", "passkeys", "provenance"]
+}
