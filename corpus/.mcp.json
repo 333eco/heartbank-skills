@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "corpus": {
+      "type": "http",
+      "url": "https://corpus.333.eco/mcp"
+    }
+  }
+}

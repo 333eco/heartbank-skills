@@ -1,0 +1,19 @@
+{
+  "name": "corpus",
+  "displayName": "The open corpus",
+  "description": "Find and read the open research papers and essays of HeartBank® and THonly™, each with the means to check the text you cite: its fingerprint, its DOI and its timestamp proof. Read-only, no account. One MCP server, at corpus.333.eco.",
+  "author": {
+    "name": "HeartBank®",
+    "url": "https://heartbank.net"
+  },
+  "homepage": "https://corpus.333.eco",
+  "repository": "https://github.com/333eco/heartbank-skills",
+  "license": "CC0-1.0 OR Apache-2.0",
+  "keywords": [
+    "research",
+    "provenance",
+    "open-access",
+    "citations",
+    "mcp"
+  ]
+}
