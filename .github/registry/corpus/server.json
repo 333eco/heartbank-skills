@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.333eco/corpus",
+  "title": "The open corpus",
+  "description": "Open research papers and essays, each with its fingerprint, DOI and timestamp to check citations.",
+  "version": "1.0.0",
+  "websiteUrl": "https://corpus.333.eco/",
+  "repository": {
+    "url": "https://github.com/333eco/heartbank-skills",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://corpus.333.eco/mcp"
+    }
+  ]
+}
